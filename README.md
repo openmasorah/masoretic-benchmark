@@ -44,7 +44,7 @@ Both `--gt` and `--pred` JSON files conform to `masoretic_eval/schemas/scorer_in
 
 ```json
 {
-  "text": "<Hebrew text — UXLC LC-order for GT; any order for prediction>",
+  "text": "<Hebrew text>",
   "metamarks": [{"type": "large_letter", "verse_ref": "Deut.6.4", "ordinal": 1}]
 }
 ```
@@ -77,7 +77,9 @@ masoretic-eval score \
 
 ### IAA benchmark fixtures
 
-The 4-folio IAA set (Leningrad Devarim F118B, F119A, F119B, F120A) ships in `iaa_data/devarim_4folio/` (each folio's `gt_source` is pinned in `phase_0_manifest.json`). It is a **multi-component artifact** with per-component rights: the consonantal text (Tier 1) is public domain, the annotation data (Tiers 2–4) is CC0-1.0, and Open Masorah's schema, adjudication, and compilation are CC-BY-4.0. See [`LICENSE.md`](LICENSE.md) for the authoritative statement, and [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md) for text-source credits (UXLC/Tanach.us for F119A/B/120A; WSRP photographs for F118B).
+The four Leningrad Devarim folios (F118B, F119A, F119B, F120A) share one source for all **4,498 Tier 1 letters**. Yosef Ginsberg finalized the [consensus transcription](iaa_data/devarim_4folio/consensus_gold_positional.json) on June 19, 2026, and David Moster endorsed it. Each `gt_source` in [the manifest](phase_0_manifest.json) points to the corresponding [folio file](iaa_data/devarim_4folio/goldens/), which preserves the consensus verse chunks in order.
+
+The dataset ships in `iaa_data/devarim_4folio/`. It is a **multi-component artifact** with per-component rights: the consonantal text (Tier 1) is public domain, the annotation data (Tiers 2–4) is CC0-1.0, and Open Masorah's schema, adjudication, and compilation are CC-BY-4.0. See [`LICENSE.md`](LICENSE.md) for the authoritative statement, and [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md) for transcription, photography, and scoring credits.
 
 Note: each ground-truth JSON carries an embedded `"license": "CC-BY-4.0"` field that refers to the file **as a compiled projection**, not to the public-domain text or CC0 data it contains (see [`LICENSE.md`](LICENSE.md)). No manuscript images are redistributed — only IIIF references are stored.
 
@@ -89,6 +91,8 @@ Note: each ground-truth JSON carries an embedded `"license": "CC-BY-4.0"` field 
 in this release between two *mutually independent, blind, pre-adjudication*
 transcriptions — annotator A (Ginsberg) round-0 against annotator B (Moster)
 round-0.
+
+Both annotators produced their round-0 transcriptions from scratch, working from the photographs of the Leningrad Codex.
 
 | tier | **A vs B (agreement)** | B vs consensus *(diagnostic)* | A vs consensus *(diagnostic)* |
 |---|---|---|---|
@@ -149,7 +153,7 @@ python scripts/regenerate_rafe_tier4_baseline.py   # writes rafe_tier4_baseline.
 
 ### Normalization
 
-- Inputs are NFD-normalized at scoring time. Ground truth ships as raw UXLC LC-order, byte-for-byte.
+- Inputs are NFD-normalized at scoring time. The four folio files preserve the original mark order of the consensus transcription.
 - CGJ (U+034F) is stripped during scoring.
 
 ### Alignment and edit counting
@@ -172,7 +176,7 @@ python scripts/regenerate_rafe_tier4_baseline.py   # writes rafe_tier4_baseline.
 
 ### Qere/ketiv
 
-Scored against qere by default (UXLC `<q>` element when present). Ketiv-only words use `<k>`.
+The UXLC loader selects qere by default (`<q>` when present). Ketiv-only words use `<k>`.
 
 ## Known limitations (v0.2 scorer)
 
@@ -191,7 +195,7 @@ Open Masorah v0.1 is multi-component. [`LICENSE.md`](LICENSE.md) is the authorit
 | Scorer code (`masoretic_eval/`) | **Apache-2.0** |
 | Manuscript images | Not licensed by Open Masorah — WSRP photographs, IIIF-reference-only, never redistributed |
 
-Text-source credits (UXLC/Tanach.us, WSRP) are in [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md). The [`LICENSE`](LICENSE) file holds the Apache-2.0 text for the scorer code.
+Transcription, photography, and scoring credits are in [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md). The [`LICENSE`](LICENSE) file holds the Apache-2.0 text for the scorer code.
 
 ## Documentation
 
@@ -227,7 +231,7 @@ A peer-reviewed paper citation will be added when the JCDL 2027 submission lands
 This benchmark builds on openly available sources, gratefully acknowledged (full machine-readable entries are in `CITATION.cff` under `references:`):
 
 - **Leningrad Codex** (Samuel ben Jacob, c. 1008 CE; Firkovich MS Evr. I B19a, National Library of Russia) — the base manuscript. Color photographs by the **West Semitic Research Project** (B. Zuckerman et al.), referenced via IIIF from the [Internet Archive](https://archive.org/details/Leningrad_Codex_Color_Images) and never redistributed. Rights in the photographs are asserted by WSRP; consult the rights holder before reuse. (The Internet Archive item carries an uploader-applied Public Domain Mark, which is not a WSRP dedication.)
-- **UXLC / Tanach.us** — the Unicode/XML Leningrad Codex 2.5 (Tanach.us Inc.), source of the tier-1 ground truth (F119A/F119B/F120A) and the tier-2 UXLC backbone. Tanach.us asks that citation of the site as the source of the text be made, and we gladly do so — see [tanach.us](https://tanach.us/).
+- **UXLC / Tanach.us** — the Unicode/XML Leningrad Codex 2.5 (Tanach.us Inc.), the reference for Tier 2 `cer_vs_uxlc` and the alignment of mark positions for Tier 4 UXLC-frame scores. Tanach.us asks that citation of the site as the source of the text be made, and we gladly do so — see [tanach.us](https://tanach.us/).
 - **Kraken** (B. Kiessling, DH 2019) and the **BiblIA** medieval-Hebrew model + dataset (D. Stökl Ben Ezra et al., HIP '21) — OCR/HTR baselines BL-02 / BL-03.
 - **Nakdimon** (E. Gershuni & Y. Pinter, NAACL Findings 2022) — diacritization for baseline BL-03 and the primary oracle.
 - **DICTA Nakdan** (A. Shmidman et al., ACL 2020) and **DictaBERT** (S. Shmidman et al., 2023) — the secondary diacritization oracle and the off-label negative-result baseline BL-04.

@@ -190,23 +190,17 @@ within aligned cluster pairs. CGJ (U+034F) is stripped at scoring time. See
 
 ## Where the IAA benchmark fixtures live
 
-Tier-1 ground truth for the four Leningrad Codex Devarim folios is stored at:
-(F118B is hand-transcribed; F119A/B/120A are sourced from UXLC 2.5)
+For each of the four Leningrad Codex Devarim folios, follow `gt_source` in
+[`phase_0_manifest.json`](../phase_0_manifest.json) to the corresponding file in
+[`iaa_data/devarim_4folio/goldens/`](../iaa_data/devarim_4folio/goldens/).
+Each entry in `lines` is one verse chunk from
+[`consensus_gold_positional.json`](../iaa_data/devarim_4folio/consensus_gold_positional.json),
+finalized by Yosef Ginsberg on June 19, 2026 and endorsed by David Moster.
+The older files in `baselines/tests/fixtures/` are provisional test fixtures.
 
-```
-baselines/tests/fixtures/
-├── iaa_folio_leningrad_devarim_F118B_fixture.gt_adapter_golden.json
-├── iaa_folio_leningrad_devarim_F119A_fixture.gt_adapter_golden.json
-├── iaa_folio_leningrad_devarim_F119B_fixture.gt_adapter_golden.json
-└── iaa_folio_leningrad_devarim_F120A_fixture.gt_adapter_golden.json
-```
-
-These are the per-line GT golden files (shape: `folio_id` + `lines` array) that
-the baseline pipelines consume. They are **not** the direct CLI scorer input
-shape — the CLI takes the `text` + `metamarks` JSON described above. The
-IAA-folio fixtures are converted into scorer-input shape during the baseline
-evaluation pipeline; the methodology is documented in
-[`baselines/EVALUATION_PROTOCOL.md`](../baselines/EVALUATION_PROTOCOL.md).
+For the CLI scorer, join the chunks with spaces to form `text` and use the
+`text` + `metamarks` JSON shape described above. See the
+[evaluation protocol](../baselines/EVALUATION_PROTOCOL.md) for the scoring method.
 
 **v0.1 ships no `results/` tree.** Automated baselines — and therefore any
 headline score — are deferred to a future release. The earlier F118B scores were retracted

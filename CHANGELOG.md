@@ -5,6 +5,10 @@ independent for the two artifacts this repository holds: the **scorer** Python
 package (`masoretic_eval`, currently `0.3.0`) and the **benchmark dataset**
 (tagged `benchmark-v*`).
 
+## Unreleased
+
+- Corrected the source of all 4,498 Tier 1 letters across four folios to the Ginsberg–Moster consensus transcription. UXLC remains a scoring reference.
+
 ## benchmark-v0.1.1 (2026-07-29) — corrections to v0.1.0
 
 ### ⚠️ Corrected: tier-2 and tier-3 CER were wrong in v0.1.0

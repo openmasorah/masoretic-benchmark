@@ -48,12 +48,13 @@ entries:
         notes: "Color scans uploaded by West Semitic Research; matches archive.org/download/leningrad-codex-color/BIB_LENCDX_<FOLIO>.jpg pattern used in phase_0_manifest.json"
     ground_truth:
       tier_1_consonants:
-        source: "UXLC 2.5"
+        source: "Open Masorah consensus transcription (four benchmark folios), UXLC 2.5 (complete manuscript reference)"
         source_url: "https://tanach.us/"
         license: "Public Domain (Leningrad Codex consonantal text)"
         license_spdx: "NOASSERTION"
         coverage: complete
-        notes: "UXLC consonantal text; aligned to Leningrad as base"
+        verified_folios: ["F118B", "F119A", "F119B", "F120A"]
+        notes: "All 4,498 benchmark letters come from iaa_data/devarim_4folio/consensus_gold_positional.json, finalized by Yosef Ginsberg on 2026-06-19 and endorsed by David Moster. The URL and complete coverage refer to UXLC."
       tier_2_nikkud:
         source: "UXLC 2.5"
         source_url: "https://tanach.us/"
