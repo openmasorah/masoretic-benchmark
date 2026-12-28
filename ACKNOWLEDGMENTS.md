@@ -15,21 +15,25 @@ Tiberian-trained scholars and adjudicated to a consensus reference:
   the Jewish Theological Seminary and Director of the Institute of Biblical Culture. PhD in
   Biblical Studies, Bar-Ilan University.
 
-The inter-annotator agreement reported in this benchmark is their work.
+Yosef Ginsberg finalized the consensus text on June 19, 2026, and David Moster
+endorsed it. All 4,498 letters in the four Tier 1 answer keys (F118B, F119A,
+F119B, F120A) come from that text. Each folio JSON in
+[`goldens/`](iaa_data/devarim_4folio/goldens/) preserves the verse chunks for
+one folio from [the consensus file](iaa_data/devarim_4folio/consensus_gold_positional.json).
 
 ## UXLC / Tanach.us
 
-The consonantal text for folios F119A, F119B, and F120A was sourced from the
-Unicode/XML Leningrad Codex (UXLC) 2.5, transcribed and maintained by Tanach.us
-Inc. ([tanach.us](https://tanach.us/)). We gratefully acknowledge their
-digitization work; Tanach.us asks that citation to the site as the source of the
-text be made, and we gladly do so.
+We thank Tanach.us Inc. ([tanach.us](https://tanach.us/)) for transcribing
+and maintaining the Unicode/XML Leningrad Codex (UXLC) 2.5. We use UXLC as
+the reference for the Tier 2 `cer_vs_uxlc` comparison and to align mark
+positions for the Tier 4 UXLC-frame scores. Until June 2026, UXLC also
+supplied placeholder text for F119A, F119B, and F120A.
 
 ## West Semitic Research Project (WSRP)
 
-The consonantal text of folio F118B was hand-transcribed by Open Masorah from
-color photographs of the Leningrad Codex produced by the West Semitic Research
-Project (B. Zuckerman et al.). No photographs are redistributed; the dataset
+Both annotators worked from color photographs of the Leningrad Codex
+produced by the West Semitic Research Project (B. Zuckerman et al.).
+No photographs are redistributed; the dataset
 provides IIIF links for viewing only. Rights in the photographs are asserted by
 WSRP; consult the rights holder before reusing the images. (An Internet Archive
 copy carries a Public Domain Mark applied by an uploader, not by WSRP.)

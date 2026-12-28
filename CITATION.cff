@@ -45,8 +45,8 @@ references:
     year: 2026
     url: "https://tanach.us/"
     notes: >-
-      Tier-1 ground truth (folios F119A/F119B/F120A) and the UXLC backbone for
-      tier-2 scoring are derived from UXLC. The biblical Hebrew text is free to
+      UXLC provides the Tier 2 cer_vs_uxlc reference and the Tier 4 alignment
+      frame. The biblical Hebrew text is free to
       view or copy without restriction; citation to Tanach.us is appreciated.
       License: https://tanach.us/License.html
   - type: historical-work
@@ -56,7 +56,9 @@ references:
     year: 1008
     url: "https://archive.org/details/Leningrad_Codex_Color_Images"
     notes: >-
-      Base manuscript. National Library of Russia, St. Petersburg. Photographs by
+      All four folios take their Tier 1 letters from Yosef Ginsberg's
+      June 19, 2026 consensus transcription of the Leningrad Codex, endorsed
+      by David Moster. National Library of Russia, St. Petersburg. Photographs by
       the West Semitic Research Project (Bruce E. Zuckerman et al.), which asserts
       rights over them. Manuscript images are referenced via IIIF only and never
       redistributed. (The Internet Archive item Leningrad_Codex_Color_Images

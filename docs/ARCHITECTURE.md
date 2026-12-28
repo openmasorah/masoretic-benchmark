@@ -22,7 +22,7 @@ than dependencies of the scorer.
 graph TD
     Manifest[phase_0_manifest.json<br/>frozen scope contract]
     Schemas[schemas/<br/>JSON Schemas]
-    GT[GT JSON<br/>baselines/tests/fixtures/iaa_folio_*]
+    GT[GT JSON<br/>iaa_data/devarim_4folio/goldens/]
     Pred[Prediction JSON<br/>results/&lt;baseline&gt;/&lt;folio&gt;.json]
 
     Baselines[baselines/<br/>BL-01..BL-04]
@@ -63,8 +63,8 @@ A typical scoring run for one folio executes the following sequence:
    `MetaMarkRecord` dataclass instances.
 3. **Normalization.** Both `text` strings pass through
    `masoretic_eval.normalize.normalize_for_scoring` — Unicode NFD followed by
-   stripping of CGJ (U+034F). GT ships byte-for-byte UXLC LC-order; NFD at
-   scoring time handles shin/sin presentation forms (U+FB2A–FB2D) as composition
+   stripping of CGJ (U+034F). NFD at scoring time handles
+   shin/sin presentation forms (U+FB2A–FB2D) as composition
    exclusions.
 4. **Tier dispatch.** `masoretic_eval.composite.Scorer.score` calls each tier
    implementation in `masoretic_eval/tiers/` in turn. Tiers 1–3 reduce to a
@@ -257,13 +257,14 @@ the verbatim wording.
 
 The Inter-Annotator Agreement (IAA) subset is fixed at four sides of the
 Leningrad Codex book of Devarim (Deuteronomy): `F118B`, `F119A`, `F119B`,
-`F120A`. They appear in three places:
+`F120A`. The manifest, answer keys, and baseline results have distinct roles:
 
-1. `phase_0_manifest.json::iaa_subset` — the canonical declaration, paired
+1. `phase_0_manifest.json::folios` — the canonical declaration, paired
    with per-folio `image_url` references to `archive.org/download/leningrad-codex-color/BIB_LENCDX_<folio>.jpg`
    (WSRP photographs; rights asserted by WSRP; IIIF-reference-only, never redistributed).
-2. `baselines/tests/fixtures/iaa_folio_leningrad_devarim_<F>_fixture.{page.xml,gt_adapter_golden.json}`
-   — the tier-1 GT (F118B hand-transcribed by Open Masorah; F119A/B/120A from UXLC 2.5) plus the source PAGE-XML.
+2. `iaa_data/devarim_4folio/goldens/` — each folio's `gt_source` contains
+   the verse chunks from `consensus_gold_positional.json` in document order.
+   The older files in `baselines/tests/fixtures/` are provisional test fixtures.
 3. `results/` (per-baseline predictions + `results/scores/` headline CER + F1) —
    **withdrawn in v0.1**; no baseline prediction/score tree ships. The earlier
    F118B draft scores were retracted (see `baselines/EVALUATION_PROTOCOL.md`,
